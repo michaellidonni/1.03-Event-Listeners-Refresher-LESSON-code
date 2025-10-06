@@ -58,6 +58,7 @@ document.getElementById('btnClear').addEventListener('click', () => {
    - On mouseenter: add a highlight class, increase the counter, and show the count in #out
    - On mouseleave: remove the highlight class and show a message in #out
 
+
    Option B — Scroll Progress Bar
    - Add a small Bootstrap progress bar element at the very top of the page
    - Select the inner bar element
@@ -73,3 +74,15 @@ document.getElementById('btnClear').addEventListener('click', () => {
    - On focus: add a border/shadow class to the input
    - On blur: remove those classes and make sure #out shows the right message
 ================================================== */
+
+const hoverCard = document.getElementById('btnHover')
+let hoverCount = 0
+
+hoverCard.addEventListener('mouseenter', () => {
+   hoverCount++
+   render(`You hovered ${hoverCount} times`)
+   document.getElementById('out').classList.toggle('activated')
+})
+hoverCard.addEventListener('mouseleave', () => {
+   document.getElementById('out').classList.toggle('activated')
+})
